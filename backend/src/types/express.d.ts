@@ -1,11 +1,11 @@
 import { JwtPayload } from "jsonwebtoken";
+import { IUser } from "#/models/User";
+import { Leandocument } from "mongoose";
 
 declare global {
   namespace Express {
     interface Request {
-      user?: {
-        userId: string;
-      };
+      user?: LeanDocument<Omit<IUser, "password" | "comparePassword">>;
     }
   }
 }
