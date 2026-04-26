@@ -17,10 +17,7 @@ export const protectRoute = async (
   if (!decoded) {
     return res.status(401).json({ message: "Unauthorized" });
   }
-  const user = await User.findById(decoded.userId)
-    .select("-password")
-    .lean()
-    .exec();
+  const user = await User.findById(decoded.userId).select("-password").exec();
   console.log(user);
   if (!user) {
     return res.status(401).json({ message: "Unauthorized" });
