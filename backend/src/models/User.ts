@@ -1,16 +1,18 @@
 import mongoose, { Document } from "mongoose";
 import bcrypt from "bcryptjs";
+import type { IProduct } from "./Product";
 
-// Define the User interface
+export interface ICartItem {
+  productId: mongoose.Types.ObjectId | IProduct;
+  quantity: number;
+}
+
 export interface IUser extends Document {
   _id: mongoose.Types.ObjectId;
   name: string;
   email: string;
   password: string;
-  cartItems: Array<{
-    quantity: number;
-    productId: mongoose.Types.ObjectId;
-  }>;
+  cartItems: ICartItem[];
   role: "customer" | "admin";
   comparePassword(candidatePassword: string): Promise<boolean>;
   createdAt: Date;

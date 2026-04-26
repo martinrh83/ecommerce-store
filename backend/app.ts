@@ -3,6 +3,7 @@ import authRoutes from "#/routes/authRoutes";
 import productRoutes from "#/routes/productRoutes";
 import cartRoutes from "#/routes/cartRoutes";
 import uploadRoutes from "#/routes/uploadRoutes";
+import paymentRoutes from "#/routes/paymentRoutes";
 import cookieParser from "cookie-parser";
 import cors from "cors";
 
@@ -15,6 +16,7 @@ app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/products", productRoutes);
 app.use("/api/v1/uploads", uploadRoutes);
 app.use("/api/v1/cart", cartRoutes);
+app.use("/api/v1/payments", paymentRoutes);
 app.get("/", (req, res) => {
   res.send("Hello, World!");
 });

@@ -1,5 +1,17 @@
 import mongoose from "mongoose";
 
+export interface IProduct extends mongoose.Document {
+  name: string;
+  description: string;
+  price: number;
+  image: string;
+  category: string;
+  stock: number;
+  isFeatured: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
 const productSchema = new mongoose.Schema(
   {
     name: { type: String, required: [true, "Product name is required"] },
@@ -26,6 +38,6 @@ const productSchema = new mongoose.Schema(
   { timestamps: true },
 );
 
-const Product = mongoose.model("Product", productSchema);
+const Product = mongoose.model<IProduct>("Product", productSchema);
 
 export default Product;
