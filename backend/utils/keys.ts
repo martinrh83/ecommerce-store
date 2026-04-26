@@ -4,3 +4,8 @@ export function getKeyName(...args: string[]) {
 
 export const refreshTokenKey = (userId: string) =>
   getKeyName("refresh_token", userId);
+
+export const featuredProductsKey = getKeyName("featured", "products");
+
+export const productCacheKey = (productId: string) =>
+  getKeyName("product", productId);
