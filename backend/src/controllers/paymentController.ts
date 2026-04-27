@@ -6,6 +6,7 @@ import type { IProduct } from "#/models/Product";
 import Order from "#/models/Order";
 import User from "#/models/User";
 import type Stripe from "stripe";
+import Product from "#/models/Product";
 
 export const createCheckoutSession = async (req: Request, res: Response) => {
   const user = req.user;
@@ -159,7 +160,13 @@ export const handleWebhook = async (req: Request, res: Response) => {
       });
 
       await newOrder.save();
-
+      await Promise.all(
+        newOrder.products.map(async (item) => {
+          await Product.findByIdAndUpdate(item.product, {
+            $inc: { stock: -item.quantity },
+          });
+        }),
+      );
       // Clear user's cart
       user.cartItems = [];
       await user.save();
