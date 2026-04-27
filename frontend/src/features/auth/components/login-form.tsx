@@ -18,7 +18,7 @@ import { Input } from "@/components/ui/input";
 import { useForm, Controller } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useLogin } from "@/hooks/mutations/useLogin";
+import { useLogin } from "@/features/auth/hooks/useLogin";
 
 const LoginFormSchema = z.object({
   email: z.email({ error: "Please enter a valid email address" }),

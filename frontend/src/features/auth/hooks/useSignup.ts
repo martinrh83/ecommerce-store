@@ -7,21 +7,15 @@ export function useSignup() {
   const navigate = useNavigate();
 
   return useMutation({
+    mutationKey: ["auth", "signup"],
     mutationFn: signupUser,
 
-    onSuccess: (data) => {
-      // Show success toast
-      toast.success("Account created successfully! Welcome!");
-
-      // Redirect to homepage
+    onSuccess: () => {
+      toast.success("Account created! Please login.");
       navigate("/login");
-
-      // Optional: Log for debugging
-      console.log("User created:", data.user);
     },
 
     onError: (error: Error) => {
-      // Show error toast with backend message
       toast.error(error.message || "Signup failed. Please try again.");
     },
   });
